@@ -1,24 +1,31 @@
 import reflex as rx
 from app_python.componentes.dropmenu import dropmenu
+from app_python.componentes.icono import icono
 
 def BarraNavegacion() -> rx.Component:
     return rx.hstack(
         rx.link(
             rx.avatar(
-                src="/images.png",
+                src="/image.png",
                 size="8"
             ),
-            hrfe = "https://inumbiasport.com/",
         ),
-        dropmenu(
-            "Caballero"
+        
+        rx.hstack(
+            dropmenu("Categoría", ["Telefonos", "Television"]),
+            spacing="6",
+            display=["none", "flex"]
         ),
-        dropmenu(
-            "Dama"
+
+        rx.spacer(),
+        icono(
+            "shopping_bag"
         ),
         position="sticky",
         top = "0",
-        bg = "black",
+        bg = "#8B98AC",
+        width="100%",
+        border_radius="12px",
         padding = "16px",
         z_index = "999",
     )

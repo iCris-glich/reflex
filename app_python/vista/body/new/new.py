@@ -29,8 +29,8 @@ def new() -> rx.Component:
             lambda item: rx.box(
                 rx.image(
                     src=item.img,
-                    width="350px", 
-                    height="350px",
+                    width="100%", 
+                    height="250px",
                     object_fit="contain",
                 ),
                 rx.text(item.nombre, font_size="15px"),
@@ -48,7 +48,12 @@ def new() -> rx.Component:
             )
         ),
        
-        columns="4",
+        columns=rx.breakpoints(
+            initial="1",
+            sm="2", 
+            md="3",
+            lg="4",
+        ),
         spacing="6",
         width="100%", 
         on_mount=State.cargar_productos

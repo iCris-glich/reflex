@@ -14,7 +14,7 @@ def index() -> rx.Component:
                     new.new(),
                     margin_left="100px"
             ),
-            spacing="5",
+            spacing="8",
         ),
         padding="16px"
     )
